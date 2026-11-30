@@ -353,25 +353,25 @@ $('#theme').onclick = () => { theme = theme === 'dark' ? 'light' : 'dark'; apply
 
 
 const EX = [
- {n:1, dim:"Social", score:2, d:["Cleaner air in cities, but poor working conditions in the mines that supply battery metals."], src:""},
- {n:2, dim:"Ecological", score:4, d:["No exhaust emissions and lower CO₂ over the car’s life, but making the battery pollutes."], src:""},
- {n:3, dim:"Economic", score:4, d:["A fast-growing market and cheap to run, but still expensive to buy."], src:""},
- {n:4, dim:"Cultural", score:3, d:["Changing driving habits, but range and charging still worry many drivers."], src:""},
- {n:5, dim:"Governance", score:3, d:["Pushed by government rules and subsidies, but the battery supply chain is hard to control."], src:""}
+ {n:1, dim:"Social", score:5, d:["Isolated, chronically ill job seekers can reach their medical appointments, and the driving training gives them autonomy."], src:""},
+ {n:2, dim:"Ecological", score:3, d:["Electric cars replace petrol trips, but it adds cars on the road and the scale is small."], src:""},
+ {n:3, dim:"Economic", score:4, d:["Only €1,000 per patient per year, fewer missed appointments means lower health costs, and a car helps them find a job."], src:""},
+ {n:4, dim:"Cultural", score:3, d:["Builds autonomy and confidence, and makes EVs familiar in rural areas."], src:""},
+ {n:5, dim:"Governance", score:3, d:["Run by a non-profit with hospitals as partners, but it depends on funding and needs follow-up."], src:""}
 ];
 let quiz = false;
 function renderEx(){
-  $('#i-eyebrow').textContent = 'Session 4 exercise · Electric vehicle case';
+  $('#i-eyebrow').textContent = 'Session 4 exercise · Qualitative approach';
   $('#i-title').textContent = 'Five dimensions of impact.';
-  $('#i-text').textContent = 'The class table filled in for electric vehicles in general: each dimension rated from 1 (weak/low) to 5 (strong/high), with its key driver. Turn on quiz mode to hide the answers and test yourself.';
+  $('#i-text').textContent = 'A non-profit provides low-cost electric cars, with driving training, to long-term illness patients who are job seekers in isolated areas, so they can attend their medical appointments. 100 patients for one year, €100,000 in total. Each dimension rated from 1 (weak/low) to 5 (strong/high).';
   const avg = (EX.reduce((a,e)=>a+e.score,0)/EX.length).toFixed(1);
-  $('#i-stats').innerHTML = `<div class="stat"><b>${avg}</b><span>average / 5</span></div><div class="stat"><b>4</b><span>highest (Ecological, Economic)</span></div><div class="stat"><b>2</b><span>lowest (Social)</span></div>`;
+  $('#i-stats').innerHTML = `<div class="stat"><b>${avg}</b><span>average / 5</span></div><div class="stat"><b>5</b><span>highest (Social)</span></div><div class="stat"><b>3</b><span>lowest (Ecol., Cult., Gov.)</span></div>`;
   $('#strip').hidden = true;
   const dots = s => `<span class="dots ${s>=3?'hi':'lo'}">${[1,2,3,4,5].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</span>`;
   $('#list').innerHTML = `
   <article class="ex${quiz?' quiz':''}" id="ex">
     <div class="ex-head">
-      <div><h2>Measuring: qualitative approach</h2><p>Electric vehicles in general</p></div>
+      <div><h2>Measuring: qualitative approach</h2><p>Low-cost EVs for isolated patients</p></div>
       <button class="btn" id="quiz">${quiz?'Show all answers':'Quiz mode: hide answers'}</button>
     </div>
     <div class="ex-scroll"><table>
@@ -382,7 +382,7 @@ function renderEx(){
         <td class="drv"><div class="ans">${e.d.map(x=>`<p>${esc(x)}</p>`).join('')}${e.src?`<p class="src">${esc(e.src)}</p>`:''}</div></td>
       </tr>`).join('')}</tbody>
     </table></div>
-    <div class="ex-foot ans"><b>Reading the table</b><p>EVs are better for the planet when they are driven, but part of the damage moves to the mines and battery factories.</p></div>
+    <div class="ex-foot ans"><b>Reading the table</b><p>A very strong social impact for a low cost (€1,000 per patient per year). The ecological impact is secondary.</p></div>
   </article>`;
 }
 document.addEventListener('click', e => {
