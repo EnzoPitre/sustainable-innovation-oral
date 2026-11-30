@@ -157,6 +157,23 @@ kbd{font:500 11px var(--mono);border:1px solid var(--rule);border-bottom-width:2
   .ex-head,.ex-foot{padding:18px 20px}
 }
 
+
+/* questions */
+.qa-group{display:flex;flex-direction:column;gap:12px}
+.qa-group+.qa-group{margin-top:36px}
+.qa-group h2{font:700 13px/1 var(--body);letter-spacing:1.6px;text-transform:uppercase;color:var(--amber);margin:0 0 4px}
+.qa{background:var(--surface);border:1px solid var(--rule);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.qa summary{list-style:none;cursor:pointer;padding:18px 24px;display:flex;gap:16px;align-items:baseline;font:600 17px/1.4 var(--display)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .qn{font:500 12px var(--mono);color:var(--muted);flex:none;width:28px}
+.qa summary .qt{flex:1;min-width:0}
+.qa summary .qi{font:500 13px var(--body);color:var(--steel);white-space:nowrap}
+.qa[open] summary .qi{color:var(--muted)}
+.qa .qb{padding:0 24px 20px 68px;color:var(--ink2);max-width:80ch}
+.qa .qb p{margin:0}
+.qa-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+@media (max-width:560px){.qa summary{padding:16px 18px}.qa .qb{padding:0 18px 18px 18px}.qa summary .qi{display:none}}
+
 @media (max-width:900px){
   .slide{grid-template-columns:minmax(0,1fr)}
   .shot{border-right:0;border-bottom:1px solid var(--rule)}
@@ -170,8 +187,8 @@ kbd{font:500 11px var(--mono);border:1px solid var(--rule);border-bottom-width:2
   .shot .open{inset:12px}
   .num{left:20px;top:20px}
   .bar{gap:12px}
-  .tabs{width:100%}
-  .tab{flex:1;justify-content:center;padding:8px}
+  .tabs{width:100%;flex-wrap:wrap}
+  .tab{flex:1 1 40%;justify-content:center;padding:8px}
   .clock b{font-size:20px}
   .keys{display:none}
 }
@@ -188,6 +205,7 @@ kbd{font:500 11px var(--mono);border:1px solid var(--rule);border-bottom-width:2
       <button class="tab" role="tab" id="tab-pitch" aria-selected="true" data-view="pitch">Pitch <small>1–6</small></button>
       <button class="tab" role="tab" id="tab-backup" aria-selected="false" data-view="backup">Backup Q&amp;A <small>7–11</small></button>
       <button class="tab" role="tab" id="tab-exercises" aria-selected="false" data-view="exercises">Exercises</button>
+      <button class="tab" role="tab" id="tab-questions" aria-selected="false" data-view="questions">Q&amp;A prep</button>
     </div>
     <button class="btn" id="theme" aria-label="Switch theme">Dark mode</button>
     <a class="btn" id="pdf" href="https://claude.ai/artifact/5i1w3MWK2Df9k57evP6D7T" target="_blank" rel="noopener" title="Opens the slide deck, where you can download it as a PDF"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v8m0 0L5 7m3 3 3-3M3 13h10"/></svg>Download PDF</a>
@@ -253,8 +271,9 @@ const set = () => SLIDES.filter(s => s.group === view);
 
 function render(){
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.view === view));
-  $('#start').hidden = view === 'exercises';
+  $('#start').hidden = view === 'exercises' || view === 'questions';
   if (view === 'exercises') { renderEx(); return; }
+  if (view === 'questions') { renderQs(); return; }
   const S = set();
   if (view === 'pitch'){
     $('#i-eyebrow').textContent = 'The pitch · cut off at 4:00';
@@ -391,7 +410,26 @@ document.addEventListener('click', e => {
   if (a) a.classList.add('shown');
 });
 
-const fromHash = () => go(['backup','exercises'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'pitch', false);
+
+const QS = [{"cat": "The analysis (Q1)", "items": [["Why did you choose an innovation that looks green?", "Because it makes the exercise demanding. The product really is better, so we had to look beyond it: at the mines, the workers, the governance and the end of life. Session 2: “An innovation is not sustainable simply because the product is better designed.”"], ["The Blade has no cobalt. Isn’t that enough to call it sustainable?", "It is our strongest counter-argument and we accept it. But the Blade still needs lithium and graphite, where Accardo et al. (2025) find fair-pay risks, and BYD cannot show where these come from (not an IRMA member). The risk is displaced, not removed: a displacement effect (Session 4)."], ["What type of innovation is the Blade?", "A concept revision in the A.D. Little matrix (same function and market, new product concept: no modules). For Schumpeter, a new method and organisation of production. And a frugal innovation: lower cost, core functions, optimised performance (Weyrauch & Herstatt, 2016)."], ["Why give only 1/5 on the societal dimension?", "Lithium and graphite risks are not mapped, BYD is not in IRMA, Amnesty ranked it last of 13 carmakers (11/90, 2024), and there is the Camaçari case in Brazil."], ["Camaçari is a contractor, not Blade production. Is it fair to use it?", "We say so clearly in the dossier. We use it as evidence that BYD controls its own value chain weakly, not as a fact about the battery itself."], ["BYD published its group Scope 3 in 2025. Doesn’t that weaken your argument?", "It is a real step and we mention it. But it covers the whole group: there is still no carbon footprint for one Blade pack. BYD reports outputs (batteries sold, tonnes recycled), not the impact of the innovation."], ["How many people does BYD employ?", "Careful: about 870,000 at the end of 2025 (after a cut of about 100,000), but Electrek reported more than 1 million workers in October 2026. Give both with their dates."]]}, {"cat": "The recommendations (Q2)", "items": [["Why these two recommendations and not others?", "Each answers two of our four weaknesses. The traceable Blade answers displaced social risks and the values/practices gap. The circular Blade answers the upstream carbon footprint and the unproven end of life."], ["Which one comes first, and why?", "Traceability, because its deadlines are fixed (EU battery passport on 18 February 2027, China digital ID since April 2026) and because its data are also needed for the circular Blade. R&D for circularity starts at the same time."], ["What are the three conditions for the traceable Blade?", "1. Align purchasing: audits in buyers’ objectives, pay suppliers within 60 days. 2. Work with others: join IRMA, share audits, open grievance channels. 3. Reliable, honest data: a passport with access levels, a verified footprint per pack, and no more “zero-emission” claims."], ["What are the three conditions for the circular Blade?", "1. Eco-design from the first R&D stages, with a disassembly target. 2. A business model that brings packs back: buy-back for drivers, leasing for fleets, second life in energy storage. 3. Viable recycling (direct recycling first) evaluated honestly with deadweight and displacement."], ["Is recycling LFP batteries profitable?", "Not naturally: lithium is the only valuable material (CRU, 2025). That is why our recommendation starts with design and take-back, not with a recycling plant."], ["Is it realistic for BYD?", "Yes, because BYD is vertically integrated and already has a starting point: FinDreams ran a supply chain map and passport pilot in 2024, and BYD has recycling plants and an energy storage business."], ["How would you measure success?", "One indicator per condition: share of suppliers audited, share of lithium from IRMA sites, footprint per pack, dismantling time, collection rate, recycled lithium in new cells. Targets for 2029."]]}, {"cat": "Course concepts", "items": [["Explain the gap you found with Schein’s model.", "Espoused value: “Cool the Earth by 1°C”. Artifacts: last in Amnesty’s ranking, 275 days to pay suppliers, Camaçari. When they diverge, we look at the basic assumption: speed and cost come first, and sustainability is treated as a property of the product."], ["Which kind of greenwashing is it?", "In the DGCCRF typology, an overestimated benefit that hides an impact transfer: “zero-emission” cars, while emissions move from the exhaust pipe to the mine and the factory."], ["What do deadweight and displacement mean in your case?", "Deadweight: part of the battery collection would happen anyway because of regulation, so only the extra result counts. Displacement: second-life packs only create value if they replace new batteries, not if they take flows from other recyclers."], ["What is the ecodesign dilemma of the Blade?", "A compact, integrated pack is cheap and safe to build but can be hard to take apart (Prendeville et al., 2017). Generation 1 was cheap to open, but its module took 114 minutes to dismantle (Lander et al., 2023), and generation 2 is glued."], ["Which leadership models does your managerial message use?", "Goffee & Jones: authentic (admits weaknesses), situational sensitivity (starts from engineers’ pride), dares to be different (redefines a finished product). Yukl: influences and facilitates (goal, deadline, team, right to make mistakes)."]]}, {"cat": "Generative AI", "items": [["How did you use generative AI?", "Four structured prompts sent to Claude, each in four blocks: role, context, task, constraints, with the course frameworks pasted in. Every answer was treated as a list of claims to check. ChatGPT then reviewed our draft as a critic. All outputs are in Appendix A."], ["What did the AI get wrong?", "2024 figures instead of 2025, no second-generation Blade, it missed the Camaçari case and the Lead the Charge scores, it was wrong about disassembly of the first Blade, and its Scope 3 claim was outdated (ChatGPT caught it)."], ["Why didn’t you ask the AI for references?", "Because AI can invent plausible references. We asked it for search strings instead, then found the full articles ourselves in the KEDGE databases."], ["Why did you ask the AI for a counter-argument?", "We already believed the Blade was not sustainable. Asking for the strongest counter-argument avoided an answer that simply confirmed our view (confirmation bias)."], ["What ethical questions does using AI raise here?", "Transparency (declaration on page 1, prompts and outputs shown), accuracy (every fact checked, no invented sources), and our own judgment (AI as a checklist, not a source). Also its own energy footprint, which is ironic in a sustainability course."]]}];
+function renderQs(){
+  const total = QS.reduce((a,g)=>a+g.items.length,0);
+  $('#i-eyebrow').textContent = 'Q&A preparation';
+  $('#i-title').textContent = 'Questions she could ask.';
+  $('#i-text').textContent = 'Built from our dossier and the three articles, grouped like the grading criteria: answers to the questions, course concepts and generative AI. Try to answer out loud before you open each one.';
+  $('#i-stats').innerHTML = `<div class="stat"><b>${total}</b><span>questions</span></div><div class="stat"><b>40%</b><span>course concepts</span></div><div class="stat"><b>30%</b><span>GenAI</span></div>`;
+  $('#strip').hidden = true;
+  let k = 0;
+  $('#list').innerHTML = `<div class="qa-tools"><button class="btn" id="qa-open">Open all</button><button class="btn" id="qa-close">Close all</button></div>` +
+    QS.map(g => `<section class="qa-group"><h2>${esc(g.cat)}</h2>${g.items.map(([q,a]) => `<details class="qa"><summary><span class="qn">${String(++k).padStart(2,'0')}</span><span class="qt">${esc(q)}</span><span class="qi">Show answer</span></summary><div class="qb"><p>${esc(a)}</p></div></details>`).join('')}</section>`).join('');
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('#qa-open')) document.querySelectorAll('details.qa').forEach(d=>d.open=true);
+  if (e.target.closest('#qa-close')) document.querySelectorAll('details.qa').forEach(d=>d.open=false);
+});
+document.addEventListener('toggle', e => { const d=e.target; if (d.matches && d.matches('details.qa')) d.querySelector('.qi').textContent = d.open ? 'Hide' : 'Show answer'; }, true);
+
+const fromHash = () => go(['backup','exercises','questions'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'pitch', false);
 window.addEventListener('hashchange', fromHash);
 fromHash();
 </script>
