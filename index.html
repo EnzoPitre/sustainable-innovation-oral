@@ -353,11 +353,11 @@ $('#theme').onclick = () => { theme = theme === 'dark' ? 'light' : 'dark'; apply
 
 
 const EX = [
- {n:1, dim:"Social", score:2, d:["No tailpipe emissions means cleaner air and quieter streets in cities, which helps public health.","But battery minerals carry human costs: child labour in artisanal cobalt mines in the DR Congo, and water stress for communities living near lithium brines in Chile and Argentina."], src:"Amnesty International (2016), This is what we die for"},
- {n:2, dim:"Ecological", score:3, d:["Over its whole life, a battery electric car in Europe emits about 66 to 69% less greenhouse gas than a petrol car.","But making the battery emits more CO₂ up front, the gain depends on how clean the power grid is, and mining and recycling still damage land and water."], src:"ICCT (2021), lifecycle GHG emissions of passenger cars in Europe"},
- {n:3, dim:"Economic", score:4, d:["A fast-growing industry: more than 17 million electric cars were sold in 2024, over 1 in 5 new cars worldwide. Running costs are lower than for petrol cars.","But purchase prices are still higher in many markets, jobs in engine and gearbox supply chains are at risk, and battery production is concentrated in China."], src:"IEA (2025), Global EV Outlook"},
- {n:4, dim:"Cultural", score:3, d:["EVs change what a car means: a tech product and a status symbol, charged at home, with a new relationship to range and refuelling.","Adoption is uneven: range anxiety, access to charging and price keep many drivers attached to combustion cars."], src:"Course discussion"},
- {n:5, dim:"Governance", score:3, d:["The market is strongly policy-driven: EU CO₂ targets for new cars, purchase subsidies and public charging plans push adoption.","New rules add traceability, like the EU battery passport from February 2027, but control over mining conditions in producing countries remains weak."], src:"EU Battery Regulation 2023/1542; Baker McKenzie (2026)"}
+ {n:1, dim:"Social", score:2, d:["Cleaner air in cities, but poor working conditions in the mines that supply battery metals."], src:""},
+ {n:2, dim:"Ecological", score:4, d:["No exhaust emissions and lower CO₂ over the car’s life, but making the battery pollutes."], src:""},
+ {n:3, dim:"Economic", score:4, d:["A fast-growing market and cheap to run, but still expensive to buy."], src:""},
+ {n:4, dim:"Cultural", score:3, d:["Changing driving habits, but range and charging still worry many drivers."], src:""},
+ {n:5, dim:"Governance", score:3, d:["Pushed by government rules and subsidies, but the battery supply chain is hard to control."], src:""}
 ];
 let quiz = false;
 function renderEx(){
@@ -365,13 +365,13 @@ function renderEx(){
   $('#i-title').textContent = 'Five dimensions of impact.';
   $('#i-text').textContent = 'The class table filled in for electric vehicles in general: each dimension rated from 1 (weak/low) to 5 (strong/high), with its key driver. Turn on quiz mode to hide the answers and test yourself.';
   const avg = (EX.reduce((a,e)=>a+e.score,0)/EX.length).toFixed(1);
-  $('#i-stats').innerHTML = `<div class="stat"><b>${avg}</b><span>average / 5</span></div><div class="stat"><b>4</b><span>highest (Economic)</span></div><div class="stat"><b>2</b><span>lowest (Social)</span></div>`;
+  $('#i-stats').innerHTML = `<div class="stat"><b>${avg}</b><span>average / 5</span></div><div class="stat"><b>4</b><span>highest (Ecological, Economic)</span></div><div class="stat"><b>2</b><span>lowest (Social)</span></div>`;
   $('#strip').hidden = true;
   const dots = s => `<span class="dots ${s>=3?'hi':'lo'}">${[1,2,3,4,5].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</span>`;
   $('#list').innerHTML = `
   <article class="ex${quiz?' quiz':''}" id="ex">
     <div class="ex-head">
-      <div><h2>Measuring: qualitative approach</h2><p>Electric vehicles in general · our assessment</p></div>
+      <div><h2>Measuring: qualitative approach</h2><p>Electric vehicles in general</p></div>
       <button class="btn" id="quiz">${quiz?'Show all answers':'Quiz mode: hide answers'}</button>
     </div>
     <div class="ex-scroll"><table>
@@ -379,10 +379,10 @@ function renderEx(){
       <tbody>${EX.map(e=>`<tr>
         <td class="dim"><small>${e.n}.</small>${e.dim}</td>
         <td class="sc"><div class="score ans"><b>${e.score}<span> / 5</span></b>${dots(e.score)}</div></td>
-        <td class="drv"><div class="ans">${e.d.map(x=>`<p>${esc(x)}</p>`).join('')}<p class="src">${esc(e.src)}</p></div></td>
+        <td class="drv"><div class="ans">${e.d.map(x=>`<p>${esc(x)}</p>`).join('')}${e.src?`<p class="src">${esc(e.src)}</p>`:''}</div></td>
       </tr>`).join('')}</tbody>
     </table></div>
-    <div class="ex-foot ans"><b>Reading the table</b><p>EVs are a clear gain in use: lower lifecycle emissions, cleaner city air and lower running costs. But part of their cost moves upstream, to mining regions and battery factories. Whether an EV is a sustainable innovation depends on how its battery is sourced, made and recycled.</p></div>
+    <div class="ex-foot ans"><b>Reading the table</b><p>EVs are better for the planet when they are driven, but part of the damage moves to the mines and battery factories.</p></div>
   </article>`;
 }
 document.addEventListener('click', e => {
