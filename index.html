@@ -353,25 +353,25 @@ $('#theme').onclick = () => { theme = theme === 'dark' ? 'light' : 'dark'; apply
 
 
 const EX = [
- {n:1, dim:"Social", score:1, d:["Lithium and graphite mining puts workers’ pay at risk, and BYD has never published a map of where its minerals come from. It is not part of IRMA, the main mine audit scheme.","Amnesty ranked BYD last of 13 carmakers on human rights, and inspectors found workers in slavery-like conditions on its Camaçari factory site in Brazil, through a contractor."], src:"Accardo et al. (2025); Amnesty International (2024); Al Jazeera (2025)"},
- {n:2, dim:"Ecological", score:3, d:["A real product gain: LFP chemistry with no cobalt and no nickel, a long-lasting and safer pack, and zero-emission driving.","But 57% of the battery’s production CO₂ is emitted in China, where power comes mostly from coal. BYD has also published no carbon footprint per pack and no plan to take old batteries back."], src:"Megalingam et al. (2026); Llamas-Orozco et al. (2023)"},
- {n:3, dim:"Economic", score:4, d:["The strongest dimension: Blade packs are 25 to 35% cheaper, which makes EVs affordable and gave BYD cost leadership, with 4.6 million cars sold in 2025.","Held back by a 275-day average delay in paying suppliers and a 19% profit drop in China’s price war."], src:"BYD (2026a); Fortune (2025)"},
- {n:4, dim:"Cultural", score:2, d:["A strong engineering and cost culture, proud of rethinking the battery.","Sustainability is in the slogans (“Cool the Earth by 1°C”, “zero-emission” cars) but not in the practices: stated values and real practices do not match (Schein)."], src:"BYD (2026c); course Session 3"},
- {n:5, dim:"Governance", score:2, d:["Founder-led and centralised: Wang Chuanfu is chairman, general manager and largest shareholder.","BYD makes batteries, chips and motors in-house, so it controls its value chain, yet it discloses very little about it."], src:"BYD Annual Report 2025 (2026a)"}
+ {n:1, dim:"Social", score:2, d:["No tailpipe emissions means cleaner air and quieter streets in cities, which helps public health.","But battery minerals carry human costs: child labour in artisanal cobalt mines in the DR Congo, and water stress for communities living near lithium brines in Chile and Argentina."], src:"Amnesty International (2016), This is what we die for"},
+ {n:2, dim:"Ecological", score:3, d:["Over its whole life, a battery electric car in Europe emits about 66 to 69% less greenhouse gas than a petrol car.","But making the battery emits more CO₂ up front, the gain depends on how clean the power grid is, and mining and recycling still damage land and water."], src:"ICCT (2021), lifecycle GHG emissions of passenger cars in Europe"},
+ {n:3, dim:"Economic", score:4, d:["A fast-growing industry: more than 17 million electric cars were sold in 2024, over 1 in 5 new cars worldwide. Running costs are lower than for petrol cars.","But purchase prices are still higher in many markets, jobs in engine and gearbox supply chains are at risk, and battery production is concentrated in China."], src:"IEA (2025), Global EV Outlook"},
+ {n:4, dim:"Cultural", score:3, d:["EVs change what a car means: a tech product and a status symbol, charged at home, with a new relationship to range and refuelling.","Adoption is uneven: range anxiety, access to charging and price keep many drivers attached to combustion cars."], src:"Course discussion"},
+ {n:5, dim:"Governance", score:3, d:["The market is strongly policy-driven: EU CO₂ targets for new cars, purchase subsidies and public charging plans push adoption.","New rules add traceability, like the EU battery passport from February 2027, but control over mining conditions in producing countries remains weak."], src:"EU Battery Regulation 2023/1542; Baker McKenzie (2026)"}
 ];
 let quiz = false;
 function renderEx(){
   $('#i-eyebrow').textContent = 'Session 4 exercise · Electric vehicle case';
   $('#i-title').textContent = 'Five dimensions of impact.';
-  $('#i-text').textContent = 'The class table filled in for BYD’s Blade Battery: each dimension rated from 1 (weak/low) to 5 (strong/high), with its key driver. Turn on quiz mode to hide the answers and test yourself.';
+  $('#i-text').textContent = 'The class table filled in for electric vehicles in general: each dimension rated from 1 (weak/low) to 5 (strong/high), with its key driver. Turn on quiz mode to hide the answers and test yourself.';
   const avg = (EX.reduce((a,e)=>a+e.score,0)/EX.length).toFixed(1);
-  $('#i-stats').innerHTML = `<div class="stat"><b>${avg}</b><span>average / 5</span></div><div class="stat"><b>4</b><span>highest (Economic)</span></div><div class="stat"><b>1</b><span>lowest (Social)</span></div>`;
+  $('#i-stats').innerHTML = `<div class="stat"><b>${avg}</b><span>average / 5</span></div><div class="stat"><b>4</b><span>highest (Economic)</span></div><div class="stat"><b>2</b><span>lowest (Social)</span></div>`;
   $('#strip').hidden = true;
   const dots = s => `<span class="dots ${s>=3?'hi':'lo'}">${[1,2,3,4,5].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</span>`;
   $('#list').innerHTML = `
   <article class="ex${quiz?' quiz':''}" id="ex">
     <div class="ex-head">
-      <div><h2>Measuring: qualitative approach</h2><p>BYD Blade Battery · our scores, from Appendix B of the case study</p></div>
+      <div><h2>Measuring: qualitative approach</h2><p>Electric vehicles in general · our assessment</p></div>
       <button class="btn" id="quiz">${quiz?'Show all answers':'Quiz mode: hide answers'}</button>
     </div>
     <div class="ex-scroll"><table>
@@ -382,7 +382,7 @@ function renderEx(){
         <td class="drv"><div class="ans">${e.d.map(x=>`<p>${esc(x)}</p>`).join('')}<p class="src">${esc(e.src)}</p></div></td>
       </tr>`).join('')}</tbody>
     </table></div>
-    <div class="ex-foot ans"><b>Reading the table</b><p>The Blade is strong where its value is visible (cost and the product itself) and weak where its costs are hidden: in the mines, for workers and in governance. So it does not yet meet the course definition of a sustainable innovation.</p></div>
+    <div class="ex-foot ans"><b>Reading the table</b><p>EVs are a clear gain in use: lower lifecycle emissions, cleaner city air and lower running costs. But part of their cost moves upstream, to mining regions and battery factories. Whether an EV is a sustainable innovation depends on how its battery is sourced, made and recycled.</p></div>
   </article>`;
 }
 document.addEventListener('click', e => {
